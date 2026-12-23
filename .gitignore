@@ -31,3 +31,6 @@ backend/FieldTraining.API/wwwroot/uploads/
 Thumbs.db
 .DS_Store
 Desktop.ini
+backend/**/App_Data/Uploads/
+backend/**/bin/
+backend/**/obj/
