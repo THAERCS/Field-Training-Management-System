@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniTrain — Field Training Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+  <script>
+    (function () {
+      var lang = localStorage.getItem("unitrain_lang") === "ar" ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      if (lang === "ar") {
+        document.getElementById("bootstrap-css").href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-title="title.home">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-unitrain sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10 12 5 2 10l10 5 10-5z"></path>
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+          </svg>
+        </span>
+        <span class="d-flex flex-column">
+          <span class="brand-title" data-i18n="brand.name">UniTrain</span>
+          <span class="brand-subtitle" data-i18n="brand.sub">Field Training Platform</span>
+        </span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#how-it-works" data-i18n="nav.how">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#roles" data-i18n="nav.roles">Roles</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#opportunities" data-i18n="nav.opps">Opportunities</a></li>
+        </ul>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="btn btn-light border btn-sm fw-semibold" data-lang-toggle>
+            <i class="bi bi-globe2 me-1"></i><span data-i18n="lang.switch">العربية</span>
+          </button>
+          <a href="login.html" class="btn btn-outline-brand btn-sm px-3" data-i18n="nav.signin">Sign In</a>
+          <div class="dropdown">
+            <button class="btn btn-brand btn-sm px-3 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" data-i18n="nav.register">
+              Create Account
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li><a class="dropdown-item" href="register-student.html"><i class="bi bi-mortarboard me-2 text-primary"></i><span data-i18n="role.student">Student</span></a></li>
+              <li><a class="dropdown-item" href="register-supervisor.html"><i class="bi bi-person-badge me-2 text-primary"></i><span data-i18n="role.supervisor">University Supervisor</span></a></li>
+              <li><a class="dropdown-item" href="register-company.html"><i class="bi bi-building me-2 text-primary"></i><span data-i18n="role.company">Company Supervisor</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="hero-badge mb-3">
+              <i class="bi bi-patch-check-fill"></i>
+              <span data-i18n="hero.badge">University Field Training Management</span>
+            </div>
+            <h1 class="display-5 fw-bold lh-sm mb-3" data-i18n="hero.title">
+              Connect Students, Universities, and Companies in One Platform
+            </h1>
+            <p class="lead text-secondary mb-4" data-i18n="hero.desc">
+              UniTrain streamlines field training from verified registration and internship discovery to approvals, task tracking, progress reports, and direct file sharing.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#roles" class="btn btn-brand btn-lg px-4">
+                <i class="bi bi-person-plus me-2"></i><span data-i18n="hero.cta_register">Create Account</span>
+              </a>
+              <a href="login.html" class="btn btn-outline-brand btn-lg px-4 bg-white">
+                <i class="bi bi-box-arrow-in-right me-2"></i><span data-i18n="hero.cta_login">Sign In</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-panel p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <h2 class="h6 fw-bold mb-0 text-primary-emphasis" data-i18n="hero.card_title">Platform Overview</h2>
+                <i class="bi bi-diagram-3-fill fs-5 text-primary"></i>
+              </div>
+              <div class="row g-3">
+                <div class="col-6">
+                  <div class="stat-tile">
+                    <div class="stat-value" data-i18n="hero.stat_roles_val">4 Roles</div>
+                    <div class="small text-secondary fw-medium" data-i18n="hero.stat_roles">Dedicated Portals</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat-tile">
+                    <div class="stat-value" data-i18n="hero.stat_verify_val">Pre-Verified</div>
+                    <div class="small text-secondary fw-medium" data-i18n="hero.stat_verify">Registration Check</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat-tile">
+                    <div class="stat-value" data-i18n="hero.stat_lang_val">EN / AR</div>
+                    <div class="small text-secondary fw-medium" data-i18n="hero.stat_lang">Interface Support</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat-tile">
+                    <div class="stat-value" data-i18n="hero.stat_flow_val">End-to-End</div>
+                    <div class="small text-secondary fw-medium" data-i18n="hero.stat_flow">Supervision Flow</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-5 bg-white border-bottom">
+      <div class="container py-2">
+        <div class="text-center mb-5">
+          <span class="section-eyebrow" data-i18n="steps.eyebrow">Workflow</span>
+          <h2 class="fw-bold" data-i18n="steps.title">How UniTrain Works</h2>
+          <p class="text-secondary mb-0" data-i18n="steps.subtitle">Three structured steps to launch, manage, and complete university field training.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="surface-card p-4 h-100">
+              <div class="step-badge mb-3"><i class="bi bi-shield-check"></i></div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="steps.s1_t">1. Verified Registration</h3>
+              <p class="text-secondary small mb-0" data-i18n="steps.s1_d">Students and university supervisors verify against academic records; companies register with their commercial registration number for admin approval.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="surface-card p-4 h-100">
+              <div class="step-badge mb-3"><i class="bi bi-funnel"></i></div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="steps.s2_t">2. Match &amp; Approve</h3>
+              <p class="text-secondary small mb-0" data-i18n="steps.s2_d">Students filter opportunities by location and specialization, submit requests, and receive approvals from both the company and university supervisor.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="surface-card p-4 h-100">
+              <div class="step-badge mb-3"><i class="bi bi-kanban"></i></div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="steps.s3_t">3. Track &amp; Evaluate</h3>
+              <p class="text-secondary small mb-0" data-i18n="steps.s3_d">Exchange tasks, messages, images, and evaluation reports inside one structured workspace throughout the training term.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roles -->
+    <section id="roles" class="py-5">
+      <div class="container py-2">
+        <div class="text-center mb-5">
+          <span class="section-eyebrow" data-i18n="roles.eyebrow">Accounts</span>
+          <h2 class="fw-bold" data-i18n="roles.title">Built for Every Training Role</h2>
+          <p class="text-secondary mb-0" data-i18n="roles.subtitle">Choose your account type to get started with a dedicated registration form.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="surface-card p-4 h-100 d-flex flex-column">
+              <div class="role-icon mb-3"><i class="bi bi-mortarboard-fill"></i></div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="role.student">Student</h3>
+              <p class="text-secondary small" data-i18n="roles.st_d">Discover verified internships and stay aligned with both university and company requirements.</p>
+              <ul class="list-unstyled small text-secondary d-flex flex-column gap-2 mb-4">
+                <li><i class="bi bi-check2-circle text-primary me-2"></i><span data-i18n="roles.st_b1">Filter opportunities by location and specialization.</span></li>
+                <li><i class="bi bi-check2-circle text-primary me-2"></i><span data-i18n="roles.st_b2">Track assigned tasks from university and company.</span></li>
+                <li><i class="bi bi-check2-circle text-primary me-2"></i><span data-i18n="roles.st_b3">Send messages, documents, and progress images.</span></li>
+              </ul>
+              <a href="register-student.html" class="btn btn-brand mt-auto" data-i18n="roles.st_cta">Register as Student</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="surface-card p-4 h-100 d-flex flex-column">
+              <div class="role-icon mb-3"><i class="bi bi-person-badge-fill"></i></div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="role.supervisor">University Supervisor</h3>
+              <p class="text-secondary small" data-i18n="roles.sup_d">Oversee student placements, monitor company reports, and guide trainees smoothly.</p>
+              <ul class="list-unstyled small text-secondary d-flex flex-column gap-2 mb-4">
+                <li><i class="bi bi-check2-circle text-primary me-2"></i><span data-i18n="roles.sup_b1">Approve or reject student company requests.</span></li>
+                <li><i class="bi bi-check2-circle text-primary me-2"></i><span data-i18n="roles.sup_b2">Review periodic reports submitted by companies.</span></li>
+                <li><i class="bi bi-check2-circle text-primary me-2"></i><span data-i18n="roles.sup_b3">Message students and attach required university files.</span></li>
+              </ul>
+              <a href="register-supervisor.html" class="btn btn-outline-brand mt-auto" data-i18n="roles.sup_cta">Register as Supervisor</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="surface-card p-4 h-100 d-flex flex-column">
+              <div class="role-icon mb-3"><i class="bi bi-building-fill-check"></i></div>
+              <h3 class="h5 fw-bold mb-2" data-i18n="role.company">Company Supervisor</h3>
+              <p class="text-secondary small" data-i18n="roles.co_d">Publish internships, review applicants, and manage trainee tasks directly.</p>
+              <ul class="list-unstyled small text-secondary d-flex flex-column gap-2 mb-4">
+                <li><i class="bi bi-check2-circle text-primary me-2"></i><span data-i18n="roles.co_b1">Post openings tailored to specific majors.</span></li>
+                <li><i class="bi bi-check2-circle text-primary me-2"></i><span data-i18n="roles.co_b2">Approve or reject incoming student applications.</span></li>
+                <li><i class="bi bi-check2-circle text-primary me-2"></i><span data-i18n="roles.co_b3">Assign tasks, evaluate progress, and send reports.</span></li>
+              </ul>
+              <a href="register-company.html" class="btn btn-outline-brand mt-auto" data-i18n="roles.co_cta">Register as Company</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opportunities Preview -->
+    <section id="opportunities" class="py-5 bg-white border-top">
+      <div class="container py-2">
+        <div class="text-center mb-4">
+          <span class="section-eyebrow" data-i18n="opps.eyebrow">Preview</span>
+          <h2 class="fw-bold" data-i18n="opps.title">Featured Internship Opportunities</h2>
+          <p class="text-secondary mb-3" data-i18n="opps.subtitle">A preview of how published internships will appear to students inside the platform.</p>
+          <div class="info-callout d-inline-flex align-items-center gap-2 text-start">
+            <i class="bi bi-info-circle-fill"></i>
+            <span data-i18n="opps.notice">Static preview data — live search, filters, and applications will connect once the ASP.NET Core Web API is built.</span>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+          <div class="col-md-4">
+            <div class="surface-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                <span class="tag-pill" data-i18n="opps.o1_tag">Artificial Intelligence</span>
+                <span class="badge sample-badge" data-i18n="opps.badge_sample">Preview</span>
+              </div>
+              <h3 class="h6 fw-bold mb-1" data-i18n="opps.o1_t">AI &amp; Machine Learning Intern</h3>
+              <div class="small text-secondary mb-1"><i class="bi bi-building me-1"></i><span data-i18n="opps.o1_c">Sample Tech Labs</span></div>
+              <div class="small text-secondary mb-3"><i class="bi bi-geo-alt me-1"></i><span data-i18n="opps.o1_loc">Amman, Jordan</span></div>
+              <p class="small text-secondary mb-4" data-i18n="opps.o1_d">Assist with data preparation, model evaluation, and Python automation workflows alongside senior engineers.</p>
+              <a href="login.html" class="btn btn-sm btn-outline-brand mt-auto" data-i18n="opps.apply">Sign In to Apply</a>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="surface-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                <span class="tag-pill" data-i18n="opps.o2_tag">Cybersecurity</span>
+                <span class="badge sample-badge" data-i18n="opps.badge_sample">Preview</span>
+              </div>
+              <h3 class="h6 fw-bold mb-1" data-i18n="opps.o2_t">Cybersecurity Analyst Intern</h3>
+              <div class="small text-secondary mb-1"><i class="bi bi-building me-1"></i><span data-i18n="opps.o2_c">Sample Shield Systems</span></div>
+              <div class="small text-secondary mb-3"><i class="bi bi-geo-alt me-1"></i><span data-i18n="opps.o2_loc">Amman, Jordan</span></div>
+              <p class="small text-secondary mb-4" data-i18n="opps.o2_d">Support vulnerability assessments, log monitoring, and security documentation for enterprise environments.</p>
+              <a href="login.html" class="btn btn-sm btn-outline-brand mt-auto" data-i18n="opps.apply">Sign In to Apply</a>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="surface-card p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                <span class="tag-pill" data-i18n="opps.o3_tag">Software Engineering</span>
+                <span class="badge sample-badge" data-i18n="opps.badge_sample">Preview</span>
+              </div>
+              <h3 class="h6 fw-bold mb-1" data-i18n="opps.o3_t">Full Stack Web Developer Intern</h3>
+              <div class="small text-secondary mb-1"><i class="bi bi-building me-1"></i><span data-i18n="opps.o3_c">Sample Cloud Solutions</span></div>
+              <div class="small text-secondary mb-3"><i class="bi bi-geo-alt me-1"></i><span data-i18n="opps.o3_loc">Zarqa, Jordan</span></div>
+              <p class="small text-secondary mb-4" data-i18n="opps.o3_d">Build responsive web interfaces and REST API endpoints using C#, ASP.NET Core, SQL Server, and JavaScript.</p>
+              <a href="login.html" class="btn btn-sm btn-outline-brand mt-auto" data-i18n="opps.apply">Sign In to Apply</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-unitrain py-5 mt-auto">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10 12 5 2 10l10 5 10-5z"></path>
+                <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+              </svg>
+            </span>
+            <span class="fw-bold fs-5 text-white" data-i18n="brand.name">UniTrain</span>
+          </div>
+          <p class="small text-secondary mb-2" data-i18n="footer.about">Bilingual university field training platform connecting students, faculty supervisors, and industry partners.</p>
+          <p class="small mb-0 opacity-75" data-i18n="footer.security_note">Administrator access is separate and provisioned securely without public sign-up.</p>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h3 class="h6 text-white fw-bold mb-3" data-i18n="footer.links">Navigation</h3>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.how">How It Works</a></li>
+            <li><a href="#opportunities" data-i18n="nav.opps">Opportunities</a></li>
+            <li><a href="login.html" data-i18n="nav.signin">Sign In</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h3 class="h6 text-white fw-bold mb-3" data-i18n="footer.accounts">Registration</h3>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+            <li><a href="register-student.html" data-i18n="role.student">Student</a></li>
+            <li><a href="register-supervisor.html" data-i18n="role.supervisor">University Supervisor</a></li>
+            <li><a href="register-company.html" data-i18n="role.company">Company Supervisor</a></li>
+            <li class="pt-1 border-top border-secondary border-opacity-25">
+              <a href="admin-login.html" class="d-inline-flex align-items-center gap-1">
+                <i class="bi bi-shield-lock"></i><span data-i18n="nav.admin">Admin Portal</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="border-secondary border-opacity-25 my-4" />
+      <div class="small text-center opacity-75" data-i18n="footer.rights">© 2026 UniTrain — Field Training Management System.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="assets/js/i18n.js"></script>
+</body>
+</html>
