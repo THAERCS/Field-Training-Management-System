@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Opportunities — UniTrain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+  <script>
+    (function () {
+      var lang = localStorage.getItem("unitrain_lang") === "ar" ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      if (lang === "ar") {
+        document.getElementById("bootstrap-css").href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body data-r-title="co.title.opportunities">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-brand">
+        <a href="../index.html" class="d-flex align-items-center gap-2 text-decoration-none mb-3">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path></svg>
+          </span>
+          <span class="d-flex flex-column">
+            <span class="fw-bold text-white lh-1" data-r-i18n="brand.name">UniTrain</span>
+            <small class="text-secondary" data-r-i18n="brand.sub">Field Training Platform</small>
+          </span>
+        </a>
+        <span class="sidebar-role-badge"><i class="bi bi-building"></i><span data-r-i18n="co.badge">Company Portal</span></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><i class="bi bi-grid-1x2-fill"></i><span data-r-i18n="co.nav.dashboard">Overview</span></a>
+        <a href="opportunities.html" class="sidebar-link active"><i class="bi bi-briefcase-fill"></i><span data-r-i18n="co.nav.opportunities">My Opportunities</span></a>
+        <a href="applicants.html" class="sidebar-link"><i class="bi bi-people-fill"></i><span data-r-i18n="co.nav.applicants">Applicants</span></a>
+        <a href="messages.html" class="sidebar-link"><i class="bi bi-chat-dots-fill"></i><span data-r-i18n="co.nav.messages">Messages &amp; Files</span></a>
+      </nav>
+      <div class="sidebar-footer d-flex flex-column gap-2">
+        <a href="../index.html" class="btn btn-sm btn-outline-light"><i class="bi bi-house me-1"></i><span data-r-i18n="common.home">Main Site</span></a>
+        <a href="../login.html" class="btn btn-sm btn-danger bg-opacity-75"><i class="bi bi-box-arrow-right me-1"></i><span data-r-i18n="common.signout">Sign Out</span></a>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar d-flex align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <button type="button" class="btn btn-light border d-lg-none" data-sidebar-toggle data-r-aria="common.menu" aria-label="Toggle sidebar"><i class="bi bi-list fs-5"></i></button>
+          <div class="min-w-0">
+            <h1 class="h5 fw-bold mb-0 text-truncate" data-r-i18n="co.opp.heading">My Training Opportunities</h1>
+            <small class="text-secondary d-none d-sm-block text-truncate" data-r-i18n="co.opp.sub">Add, edit, close, or remove your posted internships.</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-light border btn-sm fw-semibold" data-lang-toggle><i class="bi bi-globe2 me-1"></i><span data-r-i18n="lang.switch">العربية</span></button>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="preview-strip mb-3 d-flex align-items-center gap-2">
+          <i class="bi bi-info-circle-fill flex-shrink-0"></i>
+          <span data-r-i18n="common.preview_note">Preview Mode — sample records are stored locally in this session.</span>
+        </div>
+
+        <div id="coOppToast" class="alert alert-success alert-dismissible fade show small d-none mb-3" role="alert">
+          <span id="coOppToastMsg"></span>
+          <button type="button" class="btn-close" onclick="this.parentElement.classList.add('d-none')" data-r-aria="common.close" aria-label="Close"></button>
+        </div>
+
+        <div class="panel-card p-3 mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-6 col-md-3">
+              <label for="coOppCityFilter" class="form-label small fw-semibold mb-1" data-r-i18n="common.city">City</label>
+              <select id="coOppCityFilter" class="form-select form-select-sm">
+                <option value="all" data-r-i18n="common.all">All</option>
+                <option value="amman" data-r-i18n="city.amman">Amman</option>
+                <option value="zarqa" data-r-i18n="city.zarqa">Zarqa</option>
+                <option value="irbid" data-r-i18n="city.irbid">Irbid</option>
+                <option value="aqaba" data-r-i18n="city.aqaba">Aqaba</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="coOppSpecFilter" class="form-label small fw-semibold mb-1" data-r-i18n="common.spec">Specialization</label>
+              <select id="coOppSpecFilter" class="form-select form-select-sm">
+                <option value="all" data-r-i18n="common.all">All</option>
+                <option value="ai" data-r-i18n="spec.ai">Artificial Intelligence</option>
+                <option value="cyber" data-r-i18n="spec.cyber">Cybersecurity</option>
+                <option value="se" data-r-i18n="spec.se">Software Engineering</option>
+                <option value="cs" data-r-i18n="spec.cs">Computer Science</option>
+                <option value="ds" data-r-i18n="spec.ds">Data Science</option>
+                <option value="networks" data-r-i18n="spec.networks">Networks</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3">
+              <label for="coOppStatusFilter" class="form-label small fw-semibold mb-1" data-r-i18n="common.status">Status</label>
+              <select id="coOppStatusFilter" class="form-select form-select-sm">
+                <option value="all" data-r-i18n="common.all">All</option>
+                <option value="open" data-r-i18n="status.open">Open</option>
+                <option value="closed" data-r-i18n="status.closed">Closed</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3 d-grid">
+              <button type="button" id="coAddOppBtn" class="btn btn-sm btn-brand"><i class="bi bi-plus-lg me-1"></i><span data-r-i18n="co.opp.add_btn">Add Opportunity</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4" id="coOppsList"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Opportunity Modal -->
+  <div class="modal fade" id="oppModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="oppForm" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title h6 fw-bold" id="oppModalTitle" data-r-i18n="co.opp.add_btn">Add Opportunity</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" data-r-aria="common.close" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="oppIdHidden" />
+          <div id="oppErr" class="alert alert-danger py-2 small d-none" data-r-i18n="co.opp.err_required">Please enter both a title and a description.</div>
+          <div class="mb-3">
+            <label for="oppTitle" class="form-label small fw-semibold" data-r-i18n="co.opp.field_title">Opportunity Title</label>
+            <input type="text" id="oppTitle" class="form-control" data-r-ph="co.opp.field_title_ph" placeholder="e.g., Backend .NET Developer Intern" />
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label for="oppCity" class="form-label small fw-semibold" data-r-i18n="common.city">City</label>
+              <select id="oppCity" class="form-select form-select-sm">
+                <option value="amman" data-r-i18n="city.amman">Amman</option>
+                <option value="zarqa" data-r-i18n="city.zarqa">Zarqa</option>
+                <option value="irbid" data-r-i18n="city.irbid">Irbid</option>
+                <option value="aqaba" data-r-i18n="city.aqaba">Aqaba</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label for="oppSpec" class="form-label small fw-semibold" data-r-i18n="common.spec">Specialization</label>
+              <select id="oppSpec" class="form-select form-select-sm">
+                <option value="ai" data-r-i18n="spec.ai">Artificial Intelligence</option>
+                <option value="cyber" data-r-i18n="spec.cyber">Cybersecurity</option>
+                <option value="se" data-r-i18n="spec.se">Software Engineering</option>
+                <option value="cs" data-r-i18n="spec.cs">Computer Science</option>
+                <option value="ds" data-r-i18n="spec.ds">Data Science</option>
+                <option value="networks" data-r-i18n="spec.networks">Networks</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label for="oppMode" class="form-label small fw-semibold" data-r-i18n="co.opp.field_mode">Work Mode</label>
+              <select id="oppMode" class="form-select form-select-sm">
+                <option value="onsite" data-r-i18n="mode.onsite">On-site</option>
+                <option value="hybrid" data-r-i18n="mode.hybrid">Hybrid</option>
+                <option value="remote" data-r-i18n="mode.remote">Remote</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label for="oppDuration" class="form-label small fw-semibold" data-r-i18n="co.opp.field_duration">Duration (Weeks)</label>
+              <select id="oppDuration" class="form-select form-select-sm">
+                <option value="6">6</option>
+                <option value="8" selected>8</option>
+                <option value="10">10</option>
+                <option value="12">12</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="oppDesc" class="form-label small fw-semibold" data-r-i18n="co.opp.field_desc">Short Description</label>
+            <textarea id="oppDesc" class="form-control" rows="3" data-r-ph="co.opp.field_desc_ph" placeholder="Describe the skills and tasks..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border btn-sm" data-bs-dismiss="modal" data-r-i18n="common.cancel">Cancel</button>
+          <button type="submit" class="btn btn-brand btn-sm" data-r-i18n="common.save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="../assets/js/role-common.js"></script>
+  <script src="../assets/js/company.js"></script>
+</body>
+</html>

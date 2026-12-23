@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Departments &amp; Majors — UniTrain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+  <script>
+    (function () {
+      var lang = localStorage.getItem("unitrain_lang") === "ar" ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      if (lang === "ar") {
+        document.getElementById("bootstrap-css").href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body data-r-title="adm.title.departments">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="dashboard-shell">
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-brand">
+        <a href="../index.html" class="d-flex align-items-center gap-2 text-decoration-none mb-3">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path></svg>
+          </span>
+          <span class="d-flex flex-column">
+            <span class="fw-bold text-white lh-1" data-r-i18n="brand.name">UniTrain</span>
+            <small class="text-secondary" data-r-i18n="brand.sub">Field Training Platform</small>
+          </span>
+        </a>
+        <span class="sidebar-role-badge"><i class="bi bi-shield-lock-fill"></i><span data-r-i18n="adm.badge">Admin Panel</span></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link"><i class="bi bi-grid-1x2-fill"></i><span data-r-i18n="adm.nav.dashboard">Overview</span></a>
+        <a href="approvals.html" class="sidebar-link"><i class="bi bi-person-check-fill"></i><span data-r-i18n="adm.nav.approvals">Pending Approvals</span></a>
+        <a href="departments.html" class="sidebar-link active"><i class="bi bi-diagram-3-fill"></i><span data-r-i18n="adm.nav.departments">Departments &amp; Majors</span></a>
+        <a href="moderation.html" class="sidebar-link"><i class="bi bi-shield-exclamation"></i><span data-r-i18n="adm.nav.moderation">Accounts &amp; Posts</span></a>
+      </nav>
+      <div class="sidebar-footer d-flex flex-column gap-2">
+        <a href="../index.html" class="btn btn-sm btn-outline-light"><i class="bi bi-house me-1"></i><span data-r-i18n="common.home">Main Site</span></a>
+        <a href="../admin-login.html" class="btn btn-sm btn-danger bg-opacity-75"><i class="bi bi-box-arrow-right me-1"></i><span data-r-i18n="common.signout">Sign Out</span></a>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar d-flex align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <button type="button" class="btn btn-light border d-lg-none" data-sidebar-toggle data-r-aria="common.menu" aria-label="Toggle sidebar"><i class="bi bi-list fs-5"></i></button>
+          <div class="min-w-0">
+            <h1 class="h5 fw-bold mb-0 text-truncate" data-r-i18n="adm.dept.heading">Departments &amp; Specializations</h1>
+            <small class="text-secondary d-none d-sm-block text-truncate" data-r-i18n="adm.dept.sub">Manage available faculties, departments, and internship majors.</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-light border btn-sm fw-semibold" data-lang-toggle><i class="bi bi-globe2 me-1"></i><span data-r-i18n="lang.switch">العربية</span></button>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="preview-strip mb-3 d-flex align-items-center gap-2">
+          <i class="bi bi-info-circle-fill flex-shrink-0"></i>
+          <span data-r-i18n="common.preview_note">Preview Mode — sample records are stored locally in this session.</span>
+        </div>
+
+        <div id="admDeptToast" class="alert alert-success alert-dismissible fade show small d-none mb-3" role="alert">
+          <span id="admDeptToastMsg"></span>
+          <button type="button" class="btn-close" onclick="this.parentElement.classList.add('d-none')" data-r-aria="common.close" aria-label="Close"></button>
+        </div>
+
+        <div class="panel-card p-3 mb-4">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+              <label for="admDeptSearch" class="form-label small fw-semibold mb-1" data-r-i18n="common.search">Search</label>
+              <input type="text" id="admDeptSearch" class="form-control form-control-sm" data-r-ph="common.search" placeholder="Search" />
+            </div>
+            <div class="col-6 col-md-4">
+              <label for="admDeptStatusFilter" class="form-label small fw-semibold mb-1" data-r-i18n="common.status">Status</label>
+              <select id="admDeptStatusFilter" class="form-select form-select-sm">
+                <option value="all" data-r-i18n="common.all">All</option>
+                <option value="active" data-r-i18n="status.active">Active</option>
+                <option value="inactive" data-r-i18n="status.inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-3 d-grid">
+              <button type="button" id="admAddDeptBtn" class="btn btn-sm btn-brand"><i class="bi bi-plus-lg me-1"></i><span data-r-i18n="adm.dept.add_btn">Add Major</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light small">
+                <tr>
+                  <th data-r-i18n="adm.dept.col_code">Code</th>
+                  <th data-r-i18n="adm.dept.col_major">Specialization</th>
+                  <th data-r-i18n="adm.dept.col_dept">Department</th>
+                  <th data-r-i18n="common.status">Status</th>
+                  <th data-r-i18n="adm.dept.col_actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admDeptsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Major Modal -->
+  <div class="modal fade" id="deptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="deptForm" novalidate>
+        <div class="modal-header">
+          <h2 class="modal-title h6 fw-bold" id="deptModalTitle" data-r-i18n="adm.dept.add_btn">Add Major</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" data-r-aria="common.close" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="deptIdHidden" />
+          <div id="deptErr" class="alert alert-danger py-2 small d-none" data-r-i18n="adm.dept.err_required">Please complete code, department, and specialization name.</div>
+          <div class="row g-2 mb-3">
+            <div class="col-4">
+              <label for="deptCode" class="form-label small fw-semibold" data-r-i18n="adm.dept.field_code">Short Code</label>
+              <input type="text" id="deptCode" class="form-control form-control-sm" maxlength="8" data-r-ph="adm.dept.field_code_ph" placeholder="e.g., SE" />
+            </div>
+            <div class="col-8">
+              <label for="deptStatus" class="form-label small fw-semibold" data-r-i18n="common.status">Status</label>
+              <select id="deptStatus" class="form-select form-select-sm">
+                <option value="active" data-r-i18n="status.active">Active</option>
+                <option value="inactive" data-r-i18n="status.inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="deptName" class="form-label small fw-semibold" data-r-i18n="adm.dept.field_name">Specialization Name</label>
+            <input type="text" id="deptName" class="form-control form-control-sm" data-r-ph="adm.dept.field_name_ph" placeholder="e.g., Cloud Computing" />
+          </div>
+          <div>
+            <label for="deptFaculty" class="form-label small fw-semibold" data-r-i18n="adm.dept.field_faculty">Department / Faculty</label>
+            <input type="text" id="deptFaculty" class="form-control form-control-sm" data-r-ph="adm.dept.field_faculty_ph" placeholder="e.g., Software Engineering Dept." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border btn-sm" data-bs-dismiss="modal" data-r-i18n="common.cancel">Cancel</button>
+          <button type="submit" class="btn btn-brand btn-sm" data-r-i18n="common.save">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="../assets/js/role-common.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

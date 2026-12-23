@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Supervisor Registration — UniTrain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+  <script>
+    (function () {
+      var lang = localStorage.getItem("unitrain_lang") === "ar" ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      if (lang === "ar") {
+        document.getElementById("bootstrap-css").href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="auth-bg" data-page-title="title.reg_company">
+
+  <nav class="navbar navbar-unitrain py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10 12 5 2 10l10 5 10-5z"></path>
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+          </svg>
+        </span>
+        <span class="d-flex flex-column">
+          <span class="brand-title" data-i18n="brand.name">UniTrain</span>
+          <span class="brand-subtitle" data-i18n="brand.sub">Field Training Platform</span>
+        </span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-light border btn-sm fw-semibold" data-lang-toggle>
+          <i class="bi bi-globe2 me-1"></i><span data-i18n="lang.switch">العربية</span>
+        </button>
+        <a href="login.html" class="btn btn-outline-brand btn-sm" data-i18n="nav.signin">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <ul class="nav role-switcher justify-content-center gap-2 mb-4">
+          <li class="nav-item"><a class="nav-link px-3" href="register-student.html"><i class="bi bi-mortarboard me-1"></i><span data-i18n="role.student">Student</span></a></li>
+          <li class="nav-item"><a class="nav-link px-3" href="register-supervisor.html"><i class="bi bi-person-badge me-1"></i><span data-i18n="role.supervisor">University Supervisor</span></a></li>
+          <li class="nav-item"><a class="nav-link active px-3" href="register-company.html"><i class="bi bi-building me-1"></i><span data-i18n="role.company">Company Supervisor</span></a></li>
+        </ul>
+
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <h1 class="h4 fw-bold mb-1" data-i18n="reg_co.title">Company Supervisor Registration</h1>
+            <p class="small mb-0 opacity-75" data-i18n="reg_co.subtitle">Register using your company's official commercial registration number.</p>
+          </div>
+
+          <div class="p-4">
+            <div class="info-callout mb-4">
+              <i class="bi bi-building-check me-1"></i>
+              <span data-i18n="reg_co.cr_no_note">Company name, location, and profile details will be completed after your account is verified and activated by an Administrator.</span>
+            </div>
+
+            <form class="needs-auth-validation" data-success-key="auth.preview_success" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="commercialRegNo" class="form-label fw-semibold" data-i18n="reg_co.cr_no">Commercial Registration Number</label>
+                  <input type="text" class="form-control" id="commercialRegNo" data-rule="id" data-i18n-placeholder="reg_co.cr_no_ph" placeholder="e.g., CR-10024589" required />
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="phone" class="form-label fw-semibold" data-i18n="reg_co.phone_label">Company / Training Contact Phone</label>
+                  <input type="tel" class="form-control" id="phone" data-rule="phone" data-i18n-placeholder="auth.phone_ph" placeholder="+962 7X XXX XXXX" required />
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-12">
+                  <label for="email" class="form-label fw-semibold" data-i18n="auth.email">Email Address</label>
+                  <input type="email" class="form-control" id="email" data-rule="email" data-i18n-placeholder="auth.email_ph" placeholder="name@example.com" required />
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="password" class="form-label fw-semibold" data-i18n="auth.password">Password</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="password" data-rule="password" data-i18n-placeholder="auth.password_ph" placeholder="Enter your password" required />
+                    <button type="button" class="btn btn-outline-secondary" data-toggle-password="password" data-i18n-aria="auth.show_pw" aria-label="Toggle password visibility">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                  <div class="form-text" data-i18n="auth.password_hint">Use at least 8 characters.</div>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="confirmPassword" class="form-label fw-semibold" data-i18n="auth.confirm_password">Confirm Password</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" id="confirmPassword" data-match="password" data-i18n-placeholder="auth.confirm_ph" placeholder="Re-enter your password" required />
+                    <button type="button" class="btn btn-outline-secondary" data-toggle-password="confirmPassword" data-i18n-aria="auth.show_pw" aria-label="Toggle password visibility">
+                      <i class="bi bi-eye"></i>
+                    </button>
+                  </div>
+                  <div class="invalid-feedback"></div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-brand w-100 py-2 mt-4">
+                <i class="bi bi-send-check me-2"></i><span data-i18n="reg_co.submit">Submit Company Registration</span>
+              </button>
+
+              <div data-form-status role="alert"></div>
+            </form>
+
+            <p class="text-center small text-secondary mt-4 mb-0">
+              <span data-i18n="auth.have_account">Already have an account?</span>
+              <a href="login.html" class="fw-semibold text-decoration-none" data-i18n="nav.signin">Sign In</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/auth-ui.js"></script>
+</body>
+</html>

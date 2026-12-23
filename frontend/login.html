@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — UniTrain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+  <script>
+    (function () {
+      var lang = localStorage.getItem("unitrain_lang") === "ar" ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      if (lang === "ar") {
+        document.getElementById("bootstrap-css").href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="auth-bg" data-page-title="title.login">
+
+  <nav class="navbar navbar-unitrain py-2">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10 12 5 2 10l10 5 10-5z"></path>
+            <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+          </svg>
+        </span>
+        <span class="d-flex flex-column">
+          <span class="brand-title" data-i18n="brand.name">UniTrain</span>
+          <span class="brand-subtitle" data-i18n="brand.sub">Field Training Platform</span>
+        </span>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-light border btn-sm fw-semibold" data-lang-toggle>
+          <i class="bi bi-globe2 me-1"></i><span data-i18n="lang.switch">العربية</span>
+        </button>
+        <a href="index.html" class="btn btn-outline-brand btn-sm" data-i18n="nav.back_home">Back to Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-5">
+        <div class="auth-card">
+          <div class="auth-card-header">
+            <h1 class="h4 fw-bold mb-1" data-i18n="login.title">Sign In to UniTrain</h1>
+            <p class="small mb-0 opacity-75" data-i18n="login.subtitle">Enter your assigned ID number and password. Your role is detected automatically.</p>
+          </div>
+
+          <div class="p-4 p-md-4">
+            <div class="info-callout mb-4">
+              <i class="bi bi-info-circle-fill me-1"></i>
+              <span data-i18n="login.auto_role_note">Students use their University ID, university supervisors use their Employee ID, and company supervisors use their Commercial Registration Number.</span>
+            </div>
+
+            <form class="needs-auth-validation" data-auth-mode="user-login" data-success-key="auth.preview_login_ok" novalidate>
+              <div class="mb-3">
+                <label for="identifier" class="form-label fw-semibold" data-i18n="auth.identifier">Account Identifier</label>
+                <input type="text" class="form-control" id="identifier" data-rule="id" data-i18n-placeholder="auth.identifier_ph" placeholder="University ID / Employee ID / Commercial Reg. No." required />
+                <div class="form-text" data-i18n="auth.identifier_hint">Your account role is detected automatically upon sign-in.</div>
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label fw-semibold" data-i18n="auth.password">Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="password" data-rule="password" data-i18n-placeholder="auth.password_ph" placeholder="Enter your password" required />
+                  <button type="button" class="btn btn-outline-secondary" data-toggle-password="password" data-i18n-aria="auth.show_pw" aria-label="Toggle password visibility">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                <div class="invalid-feedback"></div>
+              </div>
+
+              <button type="submit" class="btn btn-brand w-100 py-2 mt-2">
+                <i class="bi bi-box-arrow-in-right me-2"></i><span data-i18n="login.submit">Sign In</span>
+              </button>
+
+              <div data-form-status role="alert"></div>
+            </form>
+
+            <div id="demoQuickLogin" class="mt-3 p-3 rounded-3 bg-light border">
+              <div class="small fw-semibold text-dark mb-1">
+                <i class="bi bi-lightning-charge-fill text-warning me-1"></i><span data-auth-i18n="auth.demo_title">Preview Quick Fill (Demo Accounts)</span>
+              </div>
+              <div class="small text-secondary mb-2" data-auth-i18n="auth.demo_hint">Click a role to populate sample credentials, then sign in.</div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-sm btn-outline-primary" data-demo-fill="student"><i class="bi bi-mortarboard me-1"></i><span data-auth-i18n="auth.demo_student">Student</span></button>
+                <button type="button" class="btn btn-sm btn-outline-success" data-demo-fill="supervisor"><i class="bi bi-person-workspace me-1"></i><span data-auth-i18n="auth.demo_supervisor">University Supervisor</span></button>
+                <button type="button" class="btn btn-sm btn-outline-dark" data-demo-fill="company"><i class="bi bi-building me-1"></i><span data-auth-i18n="auth.demo_company">Company</span></button>
+              </div>
+              <div id="demoDetectedRole" class="badge bg-primary-subtle text-primary border border-primary-subtle mt-2 d-none"></div>
+            </div>
+
+            <hr class="my-4" />
+            <div class="text-center">
+              <p class="small text-secondary mb-2" data-i18n="auth.register_as">Create an account as:</p>
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="register-student.html" class="btn btn-sm btn-light border" data-i18n="role.student">Student</a>
+                <a href="register-supervisor.html" class="btn btn-sm btn-light border" data-i18n="role.supervisor">University Supervisor</a>
+                <a href="register-company.html" class="btn btn-sm btn-light border" data-i18n="role.company">Company Supervisor</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/auth-ui.js"></script>
+</body>
+</html>
