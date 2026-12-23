@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — UniTrain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" />
+  <script>
+    (function () {
+      var lang = localStorage.getItem("unitrain_lang") === "ar" ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      if (lang === "ar") {
+        document.getElementById("bootstrap-css").href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/dashboard.css" />
+</head>
+<body data-d-title="st.title.dashboard">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="dashboard-shell">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-brand">
+        <a href="../index.html" class="d-flex align-items-center gap-2 text-decoration-none mb-3">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10 12 5 2 10l10 5 10-5z"></path>
+              <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"></path>
+            </svg>
+          </span>
+          <span class="d-flex flex-column">
+            <span class="fw-bold text-white lh-1" data-d-i18n="brand.name">UniTrain</span>
+            <small class="text-secondary" data-d-i18n="brand.sub">Field Training Platform</small>
+          </span>
+        </a>
+        <span class="sidebar-role-badge"><i class="bi bi-mortarboard-fill"></i><span data-d-i18n="st.badge">Student Portal</span></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link active"><i class="bi bi-grid-1x2-fill"></i><span data-d-i18n="st.nav.dashboard">Overview</span></a>
+        <a href="opportunities.html" class="sidebar-link"><i class="bi bi-briefcase-fill"></i><span data-d-i18n="st.nav.opportunities">Internship Opportunities</span></a>
+        <a href="tasks.html" class="sidebar-link"><i class="bi bi-list-check"></i><span data-d-i18n="st.nav.tasks">Training Tasks</span></a>
+        <a href="messages.html" class="sidebar-link"><i class="bi bi-chat-dots-fill"></i><span data-d-i18n="st.nav.messages">Messages &amp; Files</span></a>
+      </nav>
+
+      <div class="sidebar-footer d-flex flex-column gap-2">
+        <a href="../index.html" class="btn btn-sm btn-outline-light"><i class="bi bi-house me-1"></i><span data-d-i18n="common.home">Main Site</span></a>
+        <a href="../login.html" class="btn btn-sm btn-danger bg-opacity-75"><i class="bi bi-box-arrow-right me-1"></i><span data-d-i18n="common.signout">Sign Out</span></a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="dashboard-main">
+      <header class="dashboard-topbar d-flex align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <button type="button" class="btn btn-light border d-lg-none" data-sidebar-toggle data-d-aria="common.menu" aria-label="Toggle sidebar">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div class="min-w-0">
+            <h1 class="h5 fw-bold mb-0 text-truncate" data-d-i18n="st.dash.heading">Student Overview</h1>
+            <small class="text-secondary d-none d-sm-block text-truncate" data-d-i18n="st.dash.sub">Track your applications, assigned tasks, and supervisor communication.</small>
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button type="button" class="btn btn-light border btn-sm fw-semibold" data-lang-toggle>
+            <i class="bi bi-globe2 me-1"></i><span data-d-i18n="lang.switch">العربية</span>
+          </button>
+          <div class="d-none d-md-flex align-items-center gap-2 ps-2 border-start">
+            <span class="avatar-circle">OK</span>
+            <div class="lh-sm">
+              <div class="small fw-bold" data-d-i18n="st.user.name">Omar Khaled</div>
+              <div class="text-secondary" style="font-size: 0.72rem;" data-d-i18n="st.user.meta">ID: 2022104501 · Computer Science · GPA 3.25</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="preview-strip mb-4 d-flex align-items-center gap-2">
+          <i class="bi bi-info-circle-fill flex-shrink-0"></i>
+          <span data-d-i18n="common.preview_note">Preview Mode — sample records are displayed locally. Live database operations will connect once the ASP.NET Core Web API is built.</span>
+        </div>
+
+        <!-- KPIs -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3">
+            <div class="kpi-card d-flex align-items-center gap-3">
+              <span class="kpi-icon kpi-icon-blue"><i class="bi bi-briefcase"></i></span>
+              <div>
+                <div class="h4 fw-bold mb-0" id="kpiOpps">6</div>
+                <div class="small text-secondary" data-d-i18n="st.kpi.opps">Open Opportunities</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="kpi-card d-flex align-items-center gap-3">
+              <span class="kpi-icon kpi-icon-sky"><i class="bi bi-send-check"></i></span>
+              <div>
+                <div class="h4 fw-bold mb-0" id="kpiApps">2</div>
+                <div class="small text-secondary" data-d-i18n="st.kpi.apps">My Applications</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="kpi-card d-flex align-items-center gap-3">
+              <span class="kpi-icon kpi-icon-amber"><i class="bi bi-hourglass-split"></i></span>
+              <div>
+                <div class="h4 fw-bold mb-0" id="kpiTasks">2</div>
+                <div class="small text-secondary" data-d-i18n="st.kpi.tasks">Pending Tasks</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="kpi-card d-flex align-items-center gap-3">
+              <span class="kpi-icon kpi-icon-green"><i class="bi bi-chat-left-text"></i></span>
+              <div>
+                <div class="h4 fw-bold mb-0" id="kpiUnread">2</div>
+                <div class="small text-secondary" data-d-i18n="st.kpi.msgs">Unread Messages</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Placement Card -->
+        <div class="panel-card p-4 mb-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h6 fw-bold mb-0" data-d-i18n="st.placement.title">Current Training Placement</h2>
+            <span class="badge rounded-pill badge-status-approved" data-d-i18n="st.placement.active">Approved Placement</span>
+          </div>
+          <p class="small text-secondary mb-3" data-d-i18n="st.placement.desc">Your training placement at Sample Cloud Solutions has been approved by both the company and your university supervisor.</p>
+          <div class="row g-3 mb-3 small">
+            <div class="col-md-4"><span class="text-secondary d-block" data-d-i18n="st.placement.company">Company</span><strong class="text-dark" data-d-i18n="st.placement.company_val">Sample Cloud Solutions</strong></div>
+            <div class="col-md-4"><span class="text-secondary d-block" data-d-i18n="st.placement.supervisor">University Supervisor</span><strong class="text-dark" data-d-i18n="st.placement.supervisor_val">Dr. Rami Mansour</strong></div>
+            <div class="col-md-4"><span class="text-secondary d-block" data-d-i18n="st.placement.city">Location</span><strong class="text-dark" data-d-i18n="city.zarqa">Zarqa</strong></div>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="tasks.html" class="btn btn-sm btn-brand" data-d-i18n="st.placement.cta_tasks">Go to Tasks</a>
+            <a href="messages.html" class="btn btn-sm btn-outline-brand" data-d-i18n="st.placement.cta_msgs">Message Supervisor</a>
+          </div>
+        </div>
+
+        <!-- Recent Applications -->
+        <div class="panel-card overflow-hidden">
+          <div class="panel-card-header d-flex justify-content-between align-items-center gap-2">
+            <h2 class="h6 fw-bold mb-0" data-d-i18n="st.apps.title">My Applications</h2>
+            <a href="opportunities.html" class="btn btn-sm btn-outline-brand" data-d-i18n="common.view_all">View All</a>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light small">
+                <tr>
+                  <th data-d-i18n="st.apps.col_company">Company</th>
+                  <th data-d-i18n="st.apps.col_role">Position</th>
+                  <th data-d-i18n="st.apps.col_city">City</th>
+                  <th data-d-i18n="st.apps.col_date">Applied</th>
+                  <th data-d-i18n="st.apps.col_status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="studentRecentApps"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="../assets/js/dashboard-core.js"></script>
+</body>
+</html>
