@@ -961,6 +961,26 @@
     document.addEventListener("unitrain:dlang", render);
   }
 
+  function clearPreviewSession() {
+    try {
+      Object.keys(sessionStorage).forEach(function (k) {
+        if (k.indexOf("unitrain_") === 0) sessionStorage.removeItem(k);
+      });
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
+  function bindSignOut() {
+    document.querySelectorAll('[data-d-i18n="common.signout"]').forEach(function (el) {
+      var link = el.closest("a");
+      if (link && !link.dataset.signoutBound) {
+        link.dataset.signoutBound = "1";
+        link.addEventListener("click", clearPreviewSession);
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     applyLang(getLang());
     document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
@@ -970,6 +990,7 @@
     });
 
     initSidebar();
+    bindSignOut();
     initStudentDashboard();
     initStudentOpportunities();
     initStudentTasks();

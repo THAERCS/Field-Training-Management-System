@@ -41,7 +41,7 @@
       "common.reject_reason_label": "Select a rejection reason",
       "common.reject_reason_ph": "-- Choose a reason --",
       "common.reject_other_label": "Please specify the reason",
-      "common.reject_other_ph": "Write a clear explanation for the student...",
+      "common.reject_other_ph": "Write a clear explanation...",
       "common.reject_err_select": "Please choose a rejection reason from the list.",
       "common.reject_err_other": "Please write an explanation for choosing 'Other'.",
       "common.confirm_delete_opp": "Delete this training opportunity from preview mode?",
@@ -127,7 +127,7 @@
       "common.reject_reason_label": "اختر سبب الرفض",
       "common.reject_reason_ph": "-- اختر السبب من القائمة --",
       "common.reject_other_label": "يرجى توضيح السبب",
-      "common.reject_other_ph": "اكتب توضيحاً واضحاً لسبب الرفض...",
+      "common.reject_other_ph": "اكتب توضيحاً واضحاً...",
       "common.reject_err_select": "يرجى اختيار سبب الرفض من القائمة.",
       "common.reject_err_other": "يرجى كتابة التوضيح عند اختيار (سبب آخر).",
       "common.confirm_delete_opp": "هل تريد حذف فرصة التدريب هذه من وضع المعاينة؟",
@@ -286,8 +286,29 @@
     );
   }
 
+  function clearPreviewSession() {
+    try {
+      Object.keys(sessionStorage).forEach(function (k) {
+        if (k.indexOf("unitrain_") === 0) sessionStorage.removeItem(k);
+      });
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
+  function bindSignOut() {
+    document.querySelectorAll('[data-r-i18n="common.signout"]').forEach(function (el) {
+      var link = el.closest("a");
+      if (link && !link.dataset.signoutBound) {
+        link.dataset.signoutBound = "1";
+        link.addEventListener("click", clearPreviewSession);
+      }
+    });
+  }
+
   function initShell() {
     applyLang(getLang());
+    bindSignOut();
 
     document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
       btn.addEventListener("click", function () {
